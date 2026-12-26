@@ -56,10 +56,12 @@ class Immobilienscout(Crawler):
                 "petsallowedtypes"
             ):
                 query_params[k] = query_params[k][0]
+        # a "geocodes" query param (e.g. a district) overrides the one derived from the path
+        if geocodes is not None:
+            query_params.setdefault("geocodes", geocodes)
         return ImmoscoutQuery(
             realestatetype=real_estate_type, # type: ignore
             searchtype=search_type,
-            geocodes=geocodes,
             # set pagesize to result limit to minimize number of API requests
             pagesize=self.RESULT_LIMIT,
             **query_params # type: ignore

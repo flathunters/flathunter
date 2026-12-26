@@ -44,6 +44,14 @@ TEST_URLS = [
     "&pricetype=rentpermonth"
     "&geocoordinates=52.52343;13.41144;5.0"
     "&enteredFrom=result_list"
+  ),
+  # "geocodes" query param (district) must override the one derived from the path
+  (
+    "https://www.immobilienscout24.de/Suche"
+    "/de/berlin/berlin/wohnung-mieten?"
+    "pricetype=rentpermonth"
+    "&geocodes=1100000006"
+    "&enteredFrom=result_list"
   )
 ]
 
@@ -91,6 +99,16 @@ TEST_API_URLS = [
     "&pricetype=rentpermonth"
     "&realestatetype=apartmentrent"
     "&searchType=radius"
+    "&sorting=-firstactivation"
+  ),
+  (
+    "https://api.mobile.immobilienscout24.de/search/list?"
+    "geocodes=1100000006"
+    "&pagenumber=1"
+    "&pagesize=50"
+    "&pricetype=rentpermonth"
+    "&realestatetype=apartmentrent"
+    "&searchType=region"
     "&sorting=-firstactivation"
   )
 ]
